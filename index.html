@@ -76,6 +76,21 @@ h2{font-size:30px;letter-spacing:3px}
 .mp{flex:0 0 auto;width:96px;border:2px solid #fff2;border-radius:10px;background:#0b0f16;cursor:pointer;padding:5px 4px;font-size:11px;color:#bbb;line-height:1.2}
 .mp canvas{width:84px;height:84px;border-radius:6px;display:block;margin:0 auto 4px}
 .mp.on{border-color:#ff4636;color:#fff;background:#2a0c0c}
+#admBtn{position:fixed;right:max(8px,env(safe-area-inset-right));bottom:calc(max(6px,env(safe-area-inset-bottom)) + 112px);width:46px;height:46px;border-radius:12px;background:#1b2230e6;border:1px solid #fff3;font-size:22px;display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:3}
+#admBtn.on{background:#b5121ae6;border-color:#ff4636}
+#admin{position:fixed;right:max(8px,env(safe-area-inset-right));bottom:calc(max(6px,env(safe-area-inset-bottom)) + 166px);width:320px;max-width:calc(100vw - 80px);max-height:max(160px,calc(100vh - 380px));overflow:auto;background:#0b0f16ee;border:1px solid #ff463688;border-radius:12px;padding:6px 10px 8px;z-index:3;font-size:12px;touch-action:pan-y}
+#admin .admHead{display:flex;justify-content:space-between;align-items:center;color:#ff4636;letter-spacing:1px}
+#admin .admSec{border-top:1px solid #fff1;padding-top:4px;margin-top:5px}
+#admin .admSec.off{opacity:.35;pointer-events:none}
+#admin .admRow{display:flex;justify-content:space-between;align-items:center;gap:6px;margin:4px 0;flex-wrap:wrap}
+#admin .admRow>div{display:flex;gap:4px;flex-wrap:wrap}
+#admin button{background:#1b2230;border:1px solid #fff3;color:#fff;border-radius:7px;padding:4px 7px;font-size:12px;cursor:pointer}
+#admin button.on{background:#b5121a;border-color:#ff4636}
+#admin .spawn{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-top:4px}
+#admin .spawn button{padding:2px}
+#admin .spawn img{width:30px;height:30px;display:block;margin:auto}
+#admin .note{color:#f99;margin:4px 0}
+@media (orientation:portrait){#admBtn{bottom:auto;top:calc(max(6px,env(safe-area-inset-top)) + 166px)}#admin{bottom:auto;top:calc(max(6px,env(safe-area-inset-top)) + 218px);max-height:calc(55vh - 230px);min-height:160px}}
 #toast{position:fixed;left:50%;top:70px;transform:translateX(-50%);background:#000c;border:1px solid #ff4636;border-radius:10px;padding:10px 16px;font-size:14px;z-index:20;max-width:90vw;text-align:center;pointer-events:none;transition:opacity .4s}
 @media (max-width:600px){#mini{width:112px;height:112px}.res{font-size:11px}h1{font-size:32px}}
 @media (orientation:portrait){#btns{flex-wrap:wrap;overflow-x:visible;overflow-y:auto;max-height:42vh;touch-action:pan-y}.b{flex:1 1 64px;min-width:64px;max-width:120px;height:62px;padding:3px 4px;font-size:10.5px}.b.txt{height:62px}.b img{width:28px;height:28px}.b small{font-size:8.5px}}
@@ -190,6 +205,46 @@ h2{font-size:30px;letter-spacing:3px}
     <div class="ttl">🔄 NOUVELLE VERSION DISPONIBLE</div>
     <div class="sub updTxt"></div>
     <button class="big acc updBtn">Mettre à jour</button>
+  </div>
+</div>
+
+<div id="admBtn" class="hidden" title="Admin (F2)">🛠</div>
+<div id="admin" class="hidden">
+  <div class="admHead"><b>🛠 ADMIN</b><button id="admX">✕</button></div>
+  <div class="admSec hote">
+    <div class="admRow"><span>Profil</span><div><button data-p="dieu">⚡ Dieu</button><button data-p="discret">🤫 Discret</button><button data-p="aucun">↺ Rien</button></div></div>
+  </div>
+  <div class="note hidden" id="admNote">Tu as rejoint la partie d'un autre joueur : c'est son jeu qui calcule tout. Seuls « Tout voir » et « Ennemis sur la minicarte » fonctionnent.</div>
+  <div class="admSec hote">
+    <div class="admRow"><span>Ressources</span><div><button data-t="energie">⚡ Infinie</button><button data-t="minerai">⛏ Infini</button></div></div>
+    <div class="admRow"><span>Vitesse unités</span><div><button data-t="vitesse:1">×1</button><button data-t="vitesse:2">×2</button><button data-t="vitesse:3">×3</button><button data-t="vitesse:5">×5</button></div></div>
+    <div class="admRow"><span>Dégâts</span><div><button data-t="degats:1">×1</button><button data-t="degats:2">×2</button><button data-t="degats:5">×5</button><button data-t="degats:10">×10</button></div></div>
+    <div class="admRow"><span>Portée</span><div><button data-t="portee:1">×1</button><button data-t="portee:1.5">×1,5</button><button data-t="portee:2">×2</button><button data-t="portee:3">×3</button></div></div>
+    <div class="admRow"><span>Cadence de tir</span><div><button data-t="cadence:1">×1</button><button data-t="cadence:2">×2</button><button data-t="cadence:3">×3</button><button data-t="cadence:5">×5</button></div></div>
+    <div class="admRow"><span>Construction</span><div><button data-t="construction:1">×1</button><button data-t="construction:2">×2</button><button data-t="construction:5">×5</button><button data-t="construction:10">×10</button></div></div>
+    <div class="admRow"><span>Mes unités</span><div><button data-t="invincible">🛡 Invincibles</button></div></div>
+  </div>
+  <div class="admSec">
+    <div class="admRow"><span>Carte</span><div><button data-t="carte">👁 Tout voir</button><button data-t="minicarte">📡 Ennemis sur la minicarte</button></div></div>
+  </div>
+  <div class="admSec hote">
+    <div class="admRow"><span>Vitesse partie</span><div><button data-t="jeu:1">×1</button><button data-t="jeu:2">×2</button><button data-t="jeu:4">×4</button></div></div>
+  </div>
+  <div class="admSec hote">
+    <div class="admRow"><div>
+      <button data-x="finir">🏗 Finir constructions</button>
+      <button data-x="soigner">❤ Tout réparer</button>
+      <button data-x="silos">☢ Remplir silos</button>
+      <button data-x="detruire">💥 Détruire sélection ennemie</button>
+      <button data-x="convertir">🔁 Convertir sélection ennemie</button>
+      <button data-c="tp">🌀 Téléporter ma sélection</button>
+      <button data-c="nuke">☢ Frappe nucléaire</button>
+    </div></div>
+    <div class="admRow"><span>Éliminer</span><div id="admElim"></div></div>
+  </div>
+  <div class="admSec hote">
+    <span>Faire apparaître au centre de l'écran</span>
+    <div class="spawn" id="admSpawn"></div>
   </div>
 </div>
 
@@ -316,6 +371,21 @@ let aiMult = 1.15;
 let mode = 'solo';          // 'solo' | 'host' | 'guest'
 let ME = 0;                 // équipe du joueur local
 let aiTeams = new Set([1]); // équipes contrôlées par l'IA
+// Réglages du menu admin, pour le joueur local. En invité, seul « voir toute la carte » agit : c'est l'hôte qui calcule la partie.
+const TRICHE_DEFAUT = { energie: false, minerai: false, vitesse: 1, degats: 1, construction: 1, portee: 1, cadence: 1, invincible: false, carte: false, minicarte: false, jeu: 1 };
+const PROFILS = {
+  dieu: { energie: true, minerai: true, vitesse: 3, degats: 5, construction: 10, portee: 2, cadence: 3, invincible: true, carte: true, minicarte: true },
+  discret: { construction: 2, degats: 1.5, cadence: 1.3, portee: 1.15, carte: true, minicarte: true }
+};
+const TRICHE = { ...TRICHE_DEFAUT };
+try { Object.assign(TRICHE, JSON.parse(localStorage.getItem('tk-admin') || '{}')); } catch (e) {}
+const triche = team => team === ME && mode !== 'guest' && !aiTeams.has(team);
+const energieInfinie = team => TRICHE.energie && triche(team);
+const mineraiInfini = team => TRICHE.minerai && triche(team);
+const vitesse = e => triche(e.team) ? TRICHE.vitesse : 1;
+const brouillard = () => fogOn && !TRICHE.carte;
+const portee = e => e.d.weapon.range * (triche(e.team) ? TRICHE.portee : 1);
+let adminClic = null;        // 'tp' ou 'nuke' : le prochain toucher sur la carte sert au panneau admin
 let NP = 2;                 // nombre de joueurs (2 à 4), chacun pour soi
 let elim = new Set();       // équipes éliminées
 let spectate = false;       // le joueur local est éliminé et regarde la suite
@@ -813,7 +883,7 @@ function drawObstacleFx(vw, vh) {
   const t = performance.now() / 1000;
   for (const o of obstacles) {
     if (o.x + o.r < cam.x || o.x - o.r > cam.x + vw || o.y + o.r < cam.y || o.y - o.r > cam.y + vh) continue;
-    if (fogOn && running) { const cx = Math.floor(o.x / FOG_CELL), cy = Math.floor(o.y / FOG_CELL); if (!explored[cy * fogW + cx]) continue; }
+    if (brouillard() && running) { const cx = Math.floor(o.x / FOG_CELL), cy = Math.floor(o.y / FOG_CELL); if (!explored[cy * fogW + cx]) continue; }
     if (o.kind === 'lava') {
       ctx.globalCompositeOperation = 'lighter';
       const a = 0.10 + 0.08 * Math.sin(t * 1.7 + o.s);
@@ -887,7 +957,7 @@ function cellVis(x, y) {
   const cx = Math.floor(x / FOG_CELL), cy = Math.floor(y / FOG_CELL);
   return cx >= 0 && cy >= 0 && cx < fogW && cy < fogH && visibleF[cy * fogW + cx] === 1;
 }
-const isVis = e => !fogOn || e.team === ME || cellVis(e.x, e.y);
+const isVis = e => !brouillard() || e.team === ME || cellVis(e.x, e.y);
 const shown = e => isVis(e) || (e.d.building && e.seen);
 function updateFog(dt) {
   fogT -= dt;
@@ -895,7 +965,7 @@ function updateFog(dt) {
   fogT = 0.15;
   radarBlips = [];
   const radars = ents.filter(r => r.team === ME && r.type === 'radar' && r.built >= 1 && r.working);
-  if (fogOn) {
+  if (brouillard()) {
     visibleF.fill(0); fogLvl.fill(0);
     for (const e of ents) {
       if (e.dead || e.team !== ME) continue;
@@ -1673,8 +1743,8 @@ function newRes() { return { m: 1000, e: 1000, maxM: 1000, maxE: 2000, accM: 0, 
 
 function consume(team, d, bp, dt) {
   const R = res[team];
-  const df = bp * dt / d.time;
-  const nM = d.cost[0] * df, nE = d.cost[1] * df;
+  const df = bp * dt / d.time * (triche(team) ? TRICHE.construction : 1);
+  const nM = mineraiInfini(team) ? 0 : d.cost[0] * df, nE = energieInfinie(team) ? 0 : d.cost[1] * df;
   let ratio = 1;
   if (nM > 0) ratio = Math.min(ratio, R.m / nM);
   if (nE > 0) ratio = Math.min(ratio, R.e / nE);
@@ -1696,7 +1766,8 @@ function economy(dt) {
     if (d.prodE) { const v = d.prodE * mult * dt; R.e += v; R.accE += v; }
     if (d.upkeepE) {
       const need = d.upkeepE * dt;
-      if (R.e >= need) { R.e -= need; R.accUE += need; e.working = true; } else e.working = false;
+      if (energieInfinie(e.team)) e.working = true;
+      else if (R.e >= need) { R.e -= need; R.accUE += need; e.working = true; } else e.working = false;
     }
   }
   for (const R of res) {
@@ -1709,6 +1780,8 @@ function economy(dt) {
       R.accM = R.accE = R.accUM = R.accUE = 0; R.statT = 0;
     }
   }
+  if (energieInfinie(ME)) res[ME].e = res[ME].maxE;
+  if (mineraiInfini(ME)) res[ME].m = res[ME].maxM;
 }
 
 function validPlace(bt, x, y, ignore) {
@@ -1753,7 +1826,7 @@ function findEnemy(e, range, minR) {
 function updateWeapon(e, dt) {
   const w = e.d.weapon, o = e.orders[0];
   e.cd -= dt; e.scanT -= dt;
-  const scanR = w.range + (o && o.type === 'amove' ? 160 : 0);
+  const range = portee(e), scanR = range + (o && o.type === 'amove' ? 160 : 0);
   if (e.tgt && (!alive(e.tgt) || dist(e, e.tgt) - e.tgt.r > scanR + 20)) e.tgt = null;
   if (e.scanT <= 0) { e.scanT = 0.3; const n = findEnemy(e, scanR, w.minRange || 0); if (n) e.tgt = n; }
   const t = (o && o.type === 'attack' && alive(o.target) && canHit(e, o.target)) ? o.target : e.tgt;
@@ -1761,7 +1834,7 @@ function updateWeapon(e, dt) {
     const want = Math.atan2(t.y - e.y, t.x - e.x);
     e.turret = rotateToward(e.turret, want, 6 * dt);
     const dd = dist(e, t) - t.r;
-    if (e.cd <= 0 && dd <= w.range && dd >= (w.minRange || 0) && Math.abs(angDiff(want, e.turret)) < 0.2) fire(e, t);
+    if (e.cd <= 0 && dd <= range && dd >= (w.minRange || 0) && Math.abs(angDiff(want, e.turret)) < 0.2) fire(e, t);
   } else if (e.d.unit) {
     e.turret = rotateToward(e.turret, e.angle, 3 * dt);
   }
@@ -1769,7 +1842,7 @@ function updateWeapon(e, dt) {
 
 function fire(e, t) {
   const w = e.d.weapon;
-  e.cd = w.reload * rnd(0.95, 1.05); e.flash = 0.08;
+  e.cd = w.reload * rnd(0.95, 1.05) / (triche(e.team) ? TRICHE.cadence : 1); e.flash = 0.08;
   const mx = e.x + Math.cos(e.turret) * (e.r + 5), my = e.y + Math.sin(e.turret) * (e.r + 5);
   if (w.type === 'laser') {
     damage(t, w.dmg, e);
@@ -1793,7 +1866,8 @@ function addProj(sx, sy, tx, ty, sp, type, team, extra) {
 }
 
 function damage(t, dmg, src) {
-  if (t.dead) return;
+  if (t.dead || (TRICHE.invincible && triche(t.team))) return;
+  if (src && triche(src.team)) dmg *= TRICHE.degats;
   t.hp -= dmg; t.hitT = 0.12;
   if (t.hp <= 0) { kill(t); return; }
   if (aiTeams.has(t.team) && t.d.unit && t.d.weapon && !t.orders.length && alive(src) && src.team !== t.team && canHit(t, src))
@@ -1866,9 +1940,10 @@ function steer(e, tx, ty, dt) {
     }
   }
   const want = Math.atan2(dy + ay, dx + ax);
-  e.angle = rotateToward(e.angle, want, e.d.turn * dt);
+  const v = vitesse(e);
+  e.angle = rotateToward(e.angle, want, e.d.turn * v * dt);
   const f = Math.max(0.2, Math.cos(angDiff(want, e.angle)));
-  const step = Math.min(e.d.speed * f * dt, L);
+  const step = Math.min(e.d.speed * v * f * dt, L);
   e.x += Math.cos(e.angle) * step; e.y += Math.sin(e.angle) * step;
 }
 
@@ -1883,12 +1958,12 @@ function updateUnit(e, dt) {
         break;
       case 'amove':
         if (e.tgt && alive(e.tgt) && e.d.weapon) {
-          if (dist(e, e.tgt) - e.tgt.r > e.d.weapon.range - 10) goal = e.tgt;
+          if (dist(e, e.tgt) - e.tgt.r > portee(e) - 10) goal = e.tgt;
         } else { goal = o; if (d2(e, o) < 400) e.orders.shift(); }
         break;
       case 'attack':
         if (!alive(o.target) || !e.d.weapon) { e.orders.shift(); break; }
-        if (dist(e, o.target) - o.target.r > e.d.weapon.range - 12) goal = o.target;
+        if (dist(e, o.target) - o.target.r > portee(e) - 12) goal = o.target;
         break;
       case 'build': {
         const b = o.target;
@@ -1943,8 +2018,9 @@ function flyUnit(e, goal, dt) {
     const R = e.d.builds ? 60 : 85;
     tx = e.anc.x + Math.cos(a) * R; ty = e.anc.y + Math.sin(a) * R;
   }
-  e.angle = rotateToward(e.angle, Math.atan2(ty - e.y, tx - e.x), e.d.turn * dt);
-  e.x += Math.cos(e.angle) * e.d.speed * dt; e.y += Math.sin(e.angle) * e.d.speed * dt;
+  const v = vitesse(e);
+  e.angle = rotateToward(e.angle, Math.atan2(ty - e.y, tx - e.x), e.d.turn * v * dt);
+  e.x += Math.cos(e.angle) * e.d.speed * v * dt; e.y += Math.sin(e.angle) * e.d.speed * v * dt;
 }
 
 function updateFactory(e, dt) {
@@ -2599,6 +2675,7 @@ function applySnap(s) {
     const [id, ti, team, x, y, an, tu, hp, bu, bm, wk, ex] = a;
     let e = byId.get(id);
     if (!e) { e = makeEnt(TYPES[ti], team, x, y, bu / 1000); e.id = id; e.angle = an / 100; e.turret = tu / 100; byId.set(id, e); ents.push(e); }
+    if (e.team !== team) { e.team = team; if (team !== ME) sel.delete(e); }
     e.nx = x; e.ny = y; e.nang = an / 100; e.ntur = tu / 100;
     if (hp < e.hp - 0.5) e.hitT = 0.12;
     e.hp = hp; e.built = bu / 1000; e.beamId = bm; e.working = !!wk;
@@ -2906,7 +2983,7 @@ function wspr(type, part) {
   return wsprC[k] = c;
 }
 function wreckShown(w) {
-  if (!fogOn || !running) return true;
+  if (!brouillard() || !running) return true;
   const cx = Math.floor(w.x / FOG_CELL), cy = Math.floor(w.y / FOG_CELL);
   return !!explored[cy * fogW + cx];
 }
@@ -3124,7 +3201,7 @@ function render() {
 
   for (const e of sel) if (e.d.weapon && e.team === ME && sel.size < 6) {
     ctx.strokeStyle = 'rgba(255,255,255,0.12)'; ctx.lineWidth = 1 / cam.z; ctx.setLineDash([6, 6]);
-    ctx.beginPath(); ctx.arc(e.x, e.y, e.d.weapon.range, 0, TAU); ctx.stroke(); ctx.setLineDash([]);
+    ctx.beginPath(); ctx.arc(e.x, e.y, portee(e), 0, TAU); ctx.stroke(); ctx.setLineDash([]);
   }
   for (const e of sel) {
     ctx.strokeStyle = e.team === ME ? '#7dff8a' : '#ff8070'; ctx.lineWidth = 2 / cam.z;
@@ -3199,7 +3276,7 @@ function render() {
   drawFx();
 
   // brouillard de guerre (texture basse résolution lissée = bords doux)
-  if (fogOn && running) {
+  if (brouillard() && running) {
     ctx.imageSmoothingEnabled = true;
     ctx.drawImage(fogCv, 0, 0, fogW * FOG_CELL, fogH * FOG_CELL);
   }
@@ -3215,7 +3292,7 @@ function render() {
 
   for (const m of markers) {
     ctx.strokeStyle = m.c; ctx.globalAlpha = m.t / 0.6; ctx.lineWidth = 2 / cam.z;
-    ctx.beginPath(); ctx.arc(m.x, m.y, 4 + (0.6 - m.t) * 30, 0, TAU); ctx.stroke();
+    ctx.beginPath(); ctx.arc(m.x, m.y, Math.max(1, 4 + (0.6 - m.t) * 30), 0, TAU); ctx.stroke();
   }
   ctx.globalAlpha = 1;
 
@@ -3250,7 +3327,7 @@ function drawMini() {
   for (const dp of deposits) mctx.fillRect(dp.x * k - 1, dp.y * k - 1, 2, 2);
   mctx.fillStyle = '#6b6258';
   for (const w of wrecks) if (wreckShown(w)) mctx.fillRect(w.x * k - 1, w.y * k - 1, 2.2, 2.2);
-  if (fogOn && running) { mctx.imageSmoothingEnabled = true; mctx.drawImage(fogCv, 0, 0, fogW * FOG_CELL * k, fogH * FOG_CELL * k); }
+  if (brouillard() && running) { mctx.imageSmoothingEnabled = true; mctx.drawImage(fogCv, 0, 0, fogW * FOG_CELL * k, fogH * FOG_CELL * k); }
   // portée des radars
   mctx.lineWidth = 1;
   for (const r of ents) if (r.team === ME && r.type === 'radar' && r.built >= 1) {
@@ -3269,6 +3346,17 @@ function drawMini() {
     mctx.fillStyle = blink ? '#ff3b30' : '#ff8a7a';
     const z = e.d.building ? Math.max(3, e.r * k * 2) : 3.2;
     mctx.fillRect(e.x * k - z / 2, e.y * k - z / 2, z, z);
+  }
+  if (TRICHE.minicarte && running) {
+    const pulse = 0.55 + 0.45 * Math.sin(performance.now() / 180);
+    for (const e of ents) {
+      if (e.dead || e.team === ME || elim.has(e.team)) continue;
+      const big = e.type === 'architecte' || e.d.building;
+      if (!shown(e)) { mctx.fillStyle = COL[e.team].light; const z = big ? 4 : 3; mctx.fillRect(e.x * k - z / 2, e.y * k - z / 2, z, z); }
+      mctx.strokeStyle = COL[e.team].light; mctx.globalAlpha = pulse; mctx.lineWidth = e.type === 'architecte' ? 2 : 1;
+      mctx.beginPath(); mctx.arc(e.x * k, e.y * k, e.type === 'architecte' ? 7 : big ? 4.5 : 3.5, 0, TAU); mctx.stroke();
+      mctx.globalAlpha = 1;
+    }
   }
   mctx.strokeStyle = '#fff'; mctx.lineWidth = 1;
   mctx.strokeRect(cam.x * k, cam.y * k, innerWidth / cam.z * k, innerHeight / cam.z * k);
@@ -3357,6 +3445,7 @@ function selectHit(hit, shift) {
   sfx('click');
 }
 function tap(x, y, right, shift, touch) {
+  if (adminClic) { const a = adminClic; adminClic = null; forceUI = true; if (!right) adminAction(a, x, y); return; }
   const hit = entAt(x, y, touch);
   if (placing) { if (right) { placing = null; return; } tryPlace(x, y, shift, touch); return; }
   if (aiming) {                                   // cible du missile nucléaire
@@ -3469,11 +3558,12 @@ addEventListener('keydown', ev => {
   keys[ev.key] = true;
   if (!running) return;
   const k = ev.key.toLowerCase();
-  if (k === 'escape') { if (aiming) aiming = false; else if (placing) placing = null; else sel.clear(); }
+  if (k === 'escape') { if (adminClic) adminClic = null; else if (aiming) aiming = false; else if (placing) placing = null; else sel.clear(); }
   else if (k === 'a') amoveMode = !amoveMode;
   else if (k === 's') act('stop');
   else if (k === ' ') act('cmdr');
   else if (k === 'p') act('menu');
+  else if (k === 'f2') act('admin');
   forceUI = true;
 });
 addEventListener('keyup', ev => { keys[ev.key] = false; });
@@ -3510,6 +3600,7 @@ function act(a) {
     case 'builders': sel = new Set(ents.filter(e => e.team === ME && e.d.unit && e.d.builds && e.type !== 'architecte')); placing = null; break;
     case 'cmdr': { const c = ents.find(e => e.team === ME && e.type === 'architecte'); if (c) { sel = new Set([c]); centerOn(c); } placing = null; break; }
     case 'desel': sel.clear(); placing = null; break;
+    case 'admin': basculerAdmin(); break;
     case 'menu':
       if (mode === 'solo') paused = true;
       $('pauseTitle').textContent = mode === 'solo' ? 'PAUSE' : 'MENU';
@@ -3549,6 +3640,7 @@ function uiTick(dt) {
   uiT -= dt;
   if (uiT > 0 && !forceUI) return;
   uiT = 0.2; forceUI = false;
+  if (!$('admin').classList.contains('hidden')) majAdmin();
   const R = res[ME];
   if (!R) return;
   for (const e of [...sel]) if (!shown(e)) sel.delete(e);
@@ -3567,6 +3659,7 @@ function uiTick(dt) {
   const list = [...sel];
   if (placing) info = `Placer : <b>${T[placing].name}</b> — ${placing === 'extracteur' ? 'touche un gisement' : 'touche la carte'} (plusieurs fois pour une file)`;
   else if (aiming) info = '<span style="color:#ff8a7a">☢ Touche la cible du missile nucléaire.</span>';
+  else if (adminClic) info = `<span style="color:#ff8a7a">🛠 ${adminClic === 'tp' ? 'Touche la destination de la sélection' : 'Touche la cible de la frappe nucléaire'} (Échap pour annuler).</span>`;
   else if (list.length === 1) {
     const e = list[0];
     info = `<b style="color:${COL[e.team].light}">${e.d.name}</b> ${e.team !== ME ? `(${TEAM_NAME[e.team]}) ` : ''}— PV ${Math.ceil(e.hp)}/${e.d.hp}`;
@@ -3629,7 +3722,7 @@ function startGame(m, mapId, diff, opt = {}) {
   elim = new Set(); spectate = false;
   ents = []; projs = []; beams = []; parts = []; markers = []; sel = new Set(); byId = new Map(); evq = []; fx = [];
   wrecks = []; wById = new Map();
-  nid = 0; gameT = 0; over = false; paused = false; placing = null; amoveMode = false; endTimer = 0; aiming = false; nukeFlash = 0;
+  nid = 0; gameT = 0; over = false; paused = false; placing = null; adminClic = null; amoveMode = false; endTimer = 0; aiming = false; nukeFlash = 0;
   res = Array.from({ length: NP }, newRes);
   setupMap(mapId, NP);
   for (let t = 0; t < NP; t++) aiReset(t);
@@ -3640,6 +3733,8 @@ function startGame(m, mapId, diff, opt = {}) {
   if (mine) sel = new Set([mine]);
   running = true; forceUI = true; lastBtns = '';
   ['start', 'end', 'pause'].forEach(id => $(id).classList.add('hidden'));
+  basculerAdmin(false);
+  $('admBtn').classList.remove('hidden');
   const foes = NP > 2 ? ` contre ${NP - 1} adversaires, chacun pour soi` : '';
   toast(`Carte : ${mapDef.name}. Tu es ${teamTxt(ME)}, ${whereTxt(BASES[ME])}${foes}.`);
 }
@@ -3649,6 +3744,8 @@ function toMenu() {
   mpCleanup();
   mpStatus('');
   ['end', 'pause'].forEach(id => $(id).classList.add('hidden'));
+  basculerAdmin(false);
+  $('admBtn').classList.add('hidden');
   $('start').classList.remove('hidden');
   refreshOnline();
   updateFogBtn();
@@ -3661,6 +3758,96 @@ $('watchBtn').addEventListener('click', watchGame);
 $('hostBtn').addEventListener('click', () => { ensureAudio(); mpHost(); });
 $('joinBtn').addEventListener('click', () => { ensureAudio(); mpJoin(); });
 $('helpBtn').addEventListener('click', () => $('help').classList.toggle('hidden'));
+function basculerAdmin(force) {
+  const ouvert = force !== undefined ? force : $('admin').classList.contains('hidden');
+  if (ouvert) $('admSpawn').innerHTML = Object.keys(T).filter(k => T[k].unit && k !== 'architecte')
+    .map(k => `<button data-x="spawn:${k}" title="${T[k].name}"><img src="${iconURL(k, ME)}" alt="${T[k].name}"></button>`).join('');
+  $('admin').classList.toggle('hidden', !ouvert);
+  $('admBtn').classList.toggle('on', ouvert);
+  if (ouvert) majAdmin();
+}
+function majAdmin() {
+  for (const b of document.querySelectorAll('#admin [data-t]')) {
+    const [k, v] = b.dataset.t.split(':');
+    b.classList.toggle('on', v === undefined ? !!TRICHE[k] : TRICHE[k] === +v);
+  }
+  for (const b of document.querySelectorAll('#admin [data-c]')) b.classList.toggle('on', adminClic === b.dataset.c);
+  const invite = mode === 'guest';
+  for (const c of document.querySelectorAll('#admin .hote')) c.classList.toggle('off', invite);
+  $('admNote').classList.toggle('hidden', !invite);
+  const foes = [];
+  for (let t = 0; t < NP; t++) if (t !== ME && !elim.has(t)) foes.push(`<button class="big sm" data-x="elim:${t}">💀 ${teamTxt(t)}</button>`);
+  const h = foes.join('') || 'aucun adversaire';
+  if ($('admElim').innerHTML !== h) $('admElim').innerHTML = h;
+}
+function adminAction(a, v, y) {
+  if (mode === 'guest' || !running || over) return;
+  const mine = ents.filter(e => !e.dead && e.team === ME);
+  if (a === 'spawn') {
+    const p = freePoint(cam.x + innerWidth / cam.z / 2 + rnd(-40, 40), cam.y + innerHeight / cam.z / 2 + rnd(-40, 40), T[v].r + 4);
+    spawn(v, ME, p.x, p.y);
+    toast(`${T[v].name} ajouté au centre de l'écran.`);
+  } else if (a === 'finir') {
+    for (const e of mine) if (e.built < 1) { e.hp = e.d.hp; finishBuild(e); }
+  } else if (a === 'soigner') {
+    for (const e of mine) if (e.built >= 1) e.hp = e.d.hp;
+  } else if (a === 'silos') {
+    for (const e of mine) if (e.d.maxAmmo && e.built >= 1) e.ammo = e.d.maxAmmo;
+  } else if (a === 'detruire') {
+    const foes = [...sel].filter(e => !e.dead && e.team !== ME);
+    if (!foes.length) toast("Sélectionne d'abord un ennemi sur la carte, puis touche à nouveau 💥.");
+    for (const e of foes) kill(e);
+    cleanupDead();
+  } else if (a === 'convertir') {
+    const foes = [...sel].filter(e => !e.dead && e.team !== ME);
+    if (!foes.length) toast("Sélectionne d'abord un ennemi sur la carte, puis touche à nouveau 🔁.");
+    for (const e of foes) {
+      e.team = ME; e.orders = []; e.tgt = null; e.queue = []; e.prog = 0; e.repeat = false; e.aiAtk = false;
+      for (const o of ents) {
+        if (o.tgt === e) o.tgt = null;
+        if (o.orders.some(r => r.target === e && r.type === 'attack')) o.orders = o.orders.filter(r => r.target !== e);
+      }
+    }
+    if (foes.length) toast(`${foes.length} ennemi${foes.length > 1 ? 's' : ''} passé${foes.length > 1 ? 's' : ''} dans ton camp.`);
+  } else if (a === 'tp') {
+    const units = selUnits();
+    if (!units.length) { toast("Sélectionne d'abord tes unités, puis touche 🌀 et la destination."); return; }
+    const n = units.length, cols = Math.ceil(Math.sqrt(n));
+    units.forEach((u, i) => {
+      const p = freePoint(v + ((i % cols) - (cols - 1) / 2) * 36, y + (Math.floor(i / cols) - (cols - 1) / 2) * 36, u.r + 4);
+      u.x = u.px = p.x; u.y = u.py = p.y; u.orders = []; u.anc = null;
+    });
+    markers.push({ x: v, y, t: 0.6, c: '#7fd0ff' });
+  } else if (a === 'nuke') {
+    const c = ents.find(e => !e.dead && e.team === ME && e.type === 'architecte') || BASES[ME];
+    launchNuke({ x: c.x, y: c.y, team: ME, ammo: 1 }, Math.round(v), Math.round(y));
+  } else if (a === 'elim') {
+    const c = ents.find(e => !e.dead && e.team === +v && e.type === 'architecte');
+    if (c) kill(c);
+  }
+  forceUI = true;
+}
+$('admin').addEventListener('click', ev => {
+  const b = ev.target.closest('[data-t],[data-x],[data-p],[data-c]');
+  if (!b || !running) return;
+  if (b.dataset.p) {
+    Object.assign(TRICHE, TRICHE_DEFAUT, PROFILS[b.dataset.p] || {});
+    try { localStorage.setItem('tk-admin', JSON.stringify(TRICHE)); } catch (e) {}
+    fogT = 0;
+  } else if (b.dataset.c) {
+    adminClic = adminClic === b.dataset.c ? null : b.dataset.c;
+    placing = null; aiming = false; forceUI = true;
+  } else if (b.dataset.t) {
+    const [k, v] = b.dataset.t.split(':');
+    TRICHE[k] = v === undefined ? !TRICHE[k] : +v;
+    try { localStorage.setItem('tk-admin', JSON.stringify(TRICHE)); } catch (e) {}
+    if (k === 'carte') fogT = 0;
+  } else adminAction(...b.dataset.x.split(':'));
+  sfx('click');
+  majAdmin();
+});
+$('admX').addEventListener('click', () => basculerAdmin(false));
+$('admBtn').addEventListener('pointerdown', ev => { ev.preventDefault(); if (running) { basculerAdmin(); sfx('click'); } });
 $('resume').addEventListener('click', () => { paused = false; $('pause').classList.add('hidden'); });
 $('restart').addEventListener('click', toMenu);
 $('again').addEventListener('click', toMenu);
@@ -3684,7 +3871,7 @@ $('installBtn').addEventListener('click', async () => { if (!installEvt) return;
 // APP_VERSION est remplacé par le numéro de build lors de la publication (GitHub Actions).
 const APP_VERSION = '__APP_VERSION__';
 const IS_DEV = !/^\d+$/.test(APP_VERSION);
-const SITE_URL = 'https://arnaudchata-appli.github.io/totalmobile/';
+const SITE_URL = 'https://aurelienadvanced.github.io/TotalKill3000/';
 const IS_APP = !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform());
 let updAction = null, updToasted = false;
 $('verTxt').textContent = 'Version ' + (IS_DEV ? 'de développement' : APP_VERSION) + (IS_APP ? ' · appli Android' : '');
@@ -3712,7 +3899,13 @@ async function checkAppUpdate() {
 
 // Version web / PWA : le service worker télécharge la nouvelle version en arrière-plan
 let swReg = null, reloading = false;
-if ('serviceWorker' in navigator && !IS_APP && location.protocol.startsWith('http')) {
+// En version de développement le nom du cache ne change jamais : il servirait indéfiniment l'ancien index.html.
+const DEV = APP_VERSION.startsWith('__');
+if (DEV && 'serviceWorker' in navigator) {
+  navigator.serviceWorker.getRegistrations().then(rs => rs.forEach(r => r.unregister())).catch(() => {});
+  if (window.caches) caches.keys().then(ks => ks.forEach(k => caches.delete(k))).catch(() => {});
+}
+if (!DEV && 'serviceWorker' in navigator && !IS_APP && location.protocol.startsWith('http')) {
   navigator.serviceWorker.addEventListener('controllerchange', () => { if (!reloading) { reloading = true; location.reload(); } });
   addEventListener('load', () => {
     navigator.serviceWorker.register('sw.js').then(reg => {
@@ -3959,13 +4152,17 @@ refreshOnline();
 cam.z = 0.6; centerOn({ x: W / 2, y: H / 2 });
 
 let last = performance.now();
-function frame(now) {
-  requestAnimationFrame(frame);
-  const dt = Math.min(0.05, (now - last) / 1000);
-  last = now;
-  if (running && !over) { if (mode === 'guest') guestUpdate(dt); else if (!paused) update(dt); }
+function simStep(dt) {
+  if (running && !over) { if (mode === 'guest') guestUpdate(dt); else if (!paused) for (let i = 0; i < TRICHE.jeu && !over; i++) update(dt); }
   else if (running && over) updateFx(dt);
   if (mode === 'host' && running) { net.sendT -= dt; if (net.sendT <= 0) { net.sendT = 1 / 15; sendSnap(); } }
+}
+function frame(now) {
+  requestAnimationFrame(frame);
+  if (document.hidden) return;
+  const dt = clamp((now - last) / 1000, 0, 0.05);
+  last = now;
+  simStep(dt);
   if (!running) { cam.x += dt * 15; if (cam.x >= W - innerWidth / cam.z - 1) cam.x = 0; clampCam(); }
   keyPan(dt);
   render();
@@ -3973,6 +4170,19 @@ function frame(now) {
   drawMini();
 }
 requestAnimationFrame(frame);
+
+// Onglet caché : le navigateur n'anime plus la page, mais l'hôte doit continuer à calculer la partie pour les invités.
+// Les minuteries d'un worker sont beaucoup moins ralenties que celles de la page.
+if (typeof Worker !== 'undefined' && typeof Blob !== 'undefined') try {
+  const url = URL.createObjectURL(new Blob(['setInterval(() => postMessage(0), 33);'], { type: 'text/javascript' }));
+  new Worker(url).onmessage = () => {
+    if (!document.hidden || mode !== 'host' || !running) return;
+    const now = performance.now();
+    let reste = clamp((now - last) / 1000, 0, 2);
+    last = now;
+    while (reste > 0) { const dt = Math.min(0.05, reste); simStep(dt); reste -= dt; }
+  };
+} catch (e) {}
 </script>
 </body>
 </html>

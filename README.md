@@ -7,9 +7,9 @@ Jeu de stratégie temps réel pour navigateur, PC et Android. Développe ton éc
 
 ## Jouer
 
-- **Navigateur / mobile** : https://arnaudchata-appli.github.io/totalmobile/
+- **Navigateur / mobile** : https://aurelienadvanced.github.io/TotalKill3000/
   Le jeu s'installe comme une appli (« Ajouter à l'écran d'accueil » ou bouton *Installer l'appli*) et reste jouable sans connexion.
-- **Appli Android (APK)** : télécharge `TotalKill2000.apk` depuis la release [android-latest](https://github.com/arnaudchata-appli/totalmobile/releases/tag/android-latest), puis ouvre le fichier sur ton téléphone pour l'installer.
+- **Appli Android (APK)** : télécharge `TotalKill2000.apk` depuis la release [android-latest](https://github.com/AurelienADVANCED/TotalKill3000/releases/tag/android-latest), puis ouvre le fichier sur ton téléphone pour l'installer.
 
 ## Commandes
 
